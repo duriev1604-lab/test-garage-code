@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+
+}
+
+
+.logo {
+    font-family: "Oswald", sans-serif;
+    font-weight: 200;
+    font-size: 2em;
+    letter-spacing: 8px;
+}
+
+/* HEADER */
+
+
+.header {
+    position: fixed;
+    background-color: white;
+    width: 100%;
+    top: 0;
+    left: 0;
+
+}
+.header-top {
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.ht-link {
+    color: white;
+    transition: .2s color;
+
+}
+
+.ht-link:hover {
+    color: gray;
+    transition: .2s color;
+}
+
+.ht-right {
+    display: flex;
+    gap: 20px;
+}
+
+.header-mid {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 20px;
+    align-items: center;
+}
+
+.hd-link {
+    color: black;
+    transition: .2s color;
+}
+
+.hd-link:hover {
+    color: gray;
+    transition: .2s color;
+}
+
+.hd-button {
+    border: 1px solid black;
+    border-radius: 100px;
+    padding: 5px 20px;
+    color: black;
+
+}
+
+.header-btm {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+i {
+    font-size: 30px;
+
+}
+
+.hd-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.bread {
+    display: flex;
+    gap: 20px;
+    padding: 30px 20px;
+    margin-top: 180px;
+}
+
+.b-item {
+    color: gray;
+}
+
+.hero-title {
+    padding: 30px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+
+}
+
+.ht-title {
+    font-size: 25px;
+    color: black;
+    font-weight: 600;
+}
+
+.ht-amount {
+    color: gray;
+
+}
+
+.hero-filters {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0px 20px;
+    gap: 10px;
+}
+
+
+
+
+.main {
+    display: flex;
+    padding: 20px 20px;
+}
+
+.m-left {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    white-space: nowrap;
+
+}
+
+.ml-item {
+    display: flex;
+    align-items: flex-start;
+
+}
+
+.ml-btm {
+    font-size: 20px;
+
+}
+
+.ml-btm:hover {
+    color: grey;
+}
+
+.ml-amount {
+    color: gray;
+}
+
+.m-rigt {
+    display: flex;
+    align-items: flex-start;
+    justify-content:space-between;
+    width: 100%;
+    gap: 20px;
+    
+}
+
+.m-card {
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    width: 100%;
+
+
+}  
+
+.mc-img {
+    height: 60vh;
+    background-color: green;
+
+}
+
+/* === ДОБАВЛЕННЫЙ КОД === */
+
+/* Анимация и улучшение карточек */
+.m-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    border-radius: 5px;
+    background-color: white; /* Убрал красный фон из макета */
+}
+
+.m-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.mc-img {
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    background-color: #f4f4f4; /* Нейтральный фон вместо зеленого */
+    transition: transform 0.3s ease;
+}
+
+.m-card:hover .mc-img {
+    transform: scale(1.05);
+}
+
+.mc-title, .mc-price {
+    padding: 10px 15px;
+    display: block;
+    color: black;
+}
+
+.mc-price {
+    font-weight: bold;
+    color: #555;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px 15px;
+}
+
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: gray;
+}
+
+.close-btn:hover { color: black; }
+
+.modal-list-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Адаптивность (Медиа-запросы) */
+@media (max-width: 992px) {
+    .bread { margin-top: 220px; }
+    .m-left { display: none; /* Прячем сайдбар на мобилках для чистоты */ }
+    .m-rigt { grid-template-columns: repeat(2, 1fr); display: grid; }
+}
+
+@media (max-width: 768px) {
+    .header-mid, .header-btm, .hero-filters {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .header-btm { padding-bottom: 15px; }
+    .m-rigt { grid-template-columns: 1fr; }
+    .bread { margin-top: 280px; }
+}
+/* === ЗАКРЕПЛЕННЫЙ САЙДБАР (Sticky) === */
+.m-left {
+    position: sticky;
+    top: 200px; /* Отступ сверху, чтобы сайдбар не заезжал под фиксированную шапку */
+    align-self: flex-start; /* Обязательно для работы sticky во flex-контейнере */
+    max-height: calc(100vh - 220px); /* Максимальная высота под размер экрана */
+    overflow-y: auto; /* Добавляем внутренний скролл, если категорий очень много */
+    padding-right: 10px;
+}
+
+/* Красивый тонкий скроллбар для меню */
+.m-left::-webkit-scrollbar {
+    width: 4px;
+}
+.m-left::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 4px;
+}
+.m-left::-webkit-scrollbar-thumb:hover {
+    background-color: #999;
+}
+/* === УЛУЧШЕНИЕ ШАПКИ (Всегда поверх контента) === */
+.header {
+    z-index: 1000; /* Поднимаем шапку над карточками и сайдбаром */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Добавляем легкую тень для объема */
+}
+/* === ФИКС НАЛОЖЕНИЯ КАРТОЧЕК НА САЙДБАР === */
+.m-left {
+    min-width: 260px; /* Фиксируем минимальную ширину меню */
+    flex-shrink: 0; /* Строго запрещаем сетке товаров "сплющивать" меню */
+    margin-right: 40px; /* Добавляем железный отступ (буфер) между меню и товарами */
+}
+
+.m-rigt {
+    min-width: 0; /* Обязательный хак для CSS Grid внутри Flexbox, чтобы товары не ломали ширину экрана */
+    width: 100%;
+}
+
+.main {
+    align-items: flex-start; /* Убеждаемся, что блоки выравниваются по верху */
+}/* === УЛУЧШЕНИЕ ХЛЕБНЫХ КРОШЕК (Breadcrumbs) === */
+.bread {
+    gap: 10px; /* Делаем элементы чуть ближе друг к другу */
+    align-items: center;
+}
+
+.b-item {
+    transition: color 0.2s ease;
+}
+
+/* Добавляем слеш (/) после первого элемента */
+.b-item:not(:last-child)::after {
+    content: '/';
+    margin-left: 10px;
+    color: #ccc;
+    pointer-events: none; /* Чтобы по слешу нельзя было кликнуть */
+}
+
+/* Выделяем текущую страницу черным */
+.b-item:last-child {
+    color: black;
+    font-weight: 600;
+}
+/* === СЧЕТЧИКИ ДЛЯ ИКОНОК (Корзина и Избранное) === */
+.hd-right i {
+    position: relative; /* Чтобы кружочек позиционировался относительно иконки */
+    display: inline-flex;
+}
+
+.icon-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background-color: red;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: "Open Sans", sans-serif;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Анимация появления */
+    opacity: 0; 
+    transform: scale(0.5);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none; /* Чтобы клик проходил сквозь счетчик на иконку */
+}
+
+/* Класс, который JS будет добавлять, чтобы показать счетчик */
+.icon-badge.show {
+    opacity: 1;
+    transform: scale(1);
+}
